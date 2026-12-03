@@ -12,19 +12,23 @@ import {
 
 // --- DYNAMIC DATA OBJECTS ---
 const SKILLS_DATA = [
-  { category: "Frontend", items: ["JavaScript", "Tailwind CSS", "React", "Next.js"] },
-  { category: "Backend", items: ["Node.js", "Express", "PostgreSQL"] },
-  { category: "AI and Machine Learning", items: ["Python", "PyTorch", "TensorFlow"] },
-  { category: "Graphic Designing", items: ["Figma", "Photoshop", "Illustrator"] },
+  { category: "Solution & Client Delivery", items: ["Client Discovery", "Technical Scoping", "Rapid Prototyping", "UI/UX Iteration", "End-to-End Deployment"] },
+  { category: "Frontend", items: ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Flutter"] },
+  { category: "Backend, Cloud & Integrations", items: ["Node.js", "Express", "PostgreSQL", "Supabase", "REST APIs", "Stripe", "Vercel"] },
+  { category: "CMS & E-Commerce", items: ["WordPress", "Elementor", "Shopify", "BigCommerce", "Webflow", "WooCommerce"] },
+  { category: "AI & Design", items: ["Python", "PyTorch", "TensorFlow", "Prompt Engineering", "Figma", "Photoshop", "Illustrator"] },
 ];
 
 const EXPERIENCE_DATA = [
-  { role: "UI/UX Designer and Front-End Developer", company: "iWave inc., Makati, Philippines", year: "2025", active: true },
-  { role: "Front-End Developer", company: "Empatho Pte Ltd., Singapore", year: "2025" },
-  { role: "Software Developer Intern", company: "iWave inc., Makati, Philippines", year: "2024" },
+  { role: "Forward Deployed Engineer", company: "NewDriverProgramme (NDP) · Remote", year: "2026 - Present", active: true },
+  { role: "Junior Full-Stack Web Developer", company: "NewDriverProgramme (NDP) · Remote", year: "2026" },
+  { role: "AI Data Specialist", company: "Alignerr · Contract", year: "2026" },
+  { role: "UI/UX Designer and Full-Stack Developer", company: "iWave Inc., Makati, Philippines", year: "2025 - 2026" },
+  { role: "Front-End Developer & UI/UX Designer", company: "Empatho Pte Ltd., Singapore", year: "2025 - 2026" },
+  { role: "Software Developer Intern", company: "iWave Inc., Makati, Philippines", year: "2025" },
   { role: "Tech Executive Officer", company: "Linetype Technologies Pte Ltd., Singapore", year: "2024" },
   { role: "Graphic Designer and Social Media Manager", company: "Office of a Public Figure", year: "2024" },
-  { role: "FrontEnd Developer and Chief Design Officer", company: "Start Up: Cygntek One Loyal", year: "2023" },
+  { role: "Front-End Developer and Chief Design Officer", company: "Startup: Cygntek (OneLoyal)", year: "2023" },
 ];
 
 // Added 'url' property to make these clickable
@@ -401,7 +405,7 @@ export default function Home() {
           <a href="https://www.linkedin.com/in/charlenefernandez327/" target="_blank" className="animate-hero opacity-0">
             <div className="name-badge hover:border-brand-pink transition-colors cursor-pointer">
               <span className="font-bold">Charlene Fernandez :</span>
-              <span className="text-zinc-500">Software Dev - UI/UX Designer</span>
+              <span className="text-zinc-500">Forward Deployed Engineer &amp; Full-Stack Dev</span>
               <ChevronRight size={14} className="ml-1 text-zinc-400" />
             </div>
           </a>
@@ -413,8 +417,8 @@ export default function Home() {
           </h1>
 
           <p className="text-lg md:text-xl text-zinc-500 dark:text-zinc-400 max-w-2xl mb-12 leading-relaxed animate-hero opacity-0">
-            Computer Engineering Student with years of experience in software
-            development, UI/UX Designing and Graphic Design.
+            Forward Deployed Engineer and Artist with 3+ years of experience bridging
+            client workflows, UI/UX prototyping, and full-stack software deployment.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 animate-hero opacity-0">
@@ -456,7 +460,7 @@ export default function Home() {
                   <Layout size={14} /> <span>About</span>
                 </div>
                 <p className="text-zinc-400 leading-relaxed text-sm md:text-base">
-                 Passionate Computer Engineering student seeking employment opportunities in computer engineering-related positions and internships. I aim to leverage my knowledge in front-end development and UI/UX design to achieve professional excellence.
+                 Forward Deployed Engineer and Full-Stack Developer bridging client workflows and production software. Since 2023, I have partnered directly with founders and stakeholders to scope requirements, iterate on UI/UX mockups in real time, and ship end-to-end web applications, e-commerce systems, and custom integrations—blending engineering precision with an artist&apos;s eye for design.
                 </p>
               </div>
 

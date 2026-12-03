@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Charlene Fernandez',
-  description: 'Software Dev - UI/UX Designer',
+  description: 'Forward Deployed Engineer & Full-Stack Dev',
   icons: {
     icon: '/logo.jpg',
   },
