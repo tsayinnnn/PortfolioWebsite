@@ -67,13 +67,13 @@ export const SKILLS = ["React", "Next.js", "TypeScript", "Stripe", "Supabase", "
 
 export const STATS = [
   { value: "3+ years", text: "shipping client work since 2023" },
-  { value: "3 countries", text: "clients in the UK, Singapore and the Philippines" },
+  { value: "3 countries", text: "worked with so far, open to clients anywhere" },
   { value: "Magna Cum Laude", text: "BS Computer Engineering, 2026" },
 ];
 
 export const FACTS = [
   { label: "Based in", value: "Philippines, GMT+8" },
-  { label: "Works with", value: "UK, SG and PH clients" },
+  { label: "Works with", value: "Clients anywhere" },
   { label: "Languages", value: "English, Filipino" },
 ];
 

@@ -161,8 +161,8 @@ function Holder() {
         <h2 className="h2">Account holder</h2>
         <p>
           I&apos;m Charlene, a Computer Engineering graduate from Bulacan who likes turning messy workflows into tidy
-          systems, whether that&apos;s code, a CRM or a spreadsheet. I&apos;ve worked remotely with teams in the UK and
-          Singapore since 2023. Outside work, I design.
+          systems, whether that&apos;s code, a CRM or a spreadsheet. I&apos;ve worked remotely with
+          international teams since 2023. Outside work, I design.
         </p>
         <dl className="facts">
           {FACTS.map((f) => (
