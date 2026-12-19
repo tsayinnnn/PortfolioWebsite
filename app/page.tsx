@@ -10,7 +10,7 @@ import TransferForm from "@/components/TransferForm";
 import { OpenWalletLink, WalletProvider } from "@/components/WalletProvider";
 import { CheckIcon, GitHubIcon, LinkedInIcon, MailIcon, SealIcon } from "@/components/icons";
 import { CREDENTIALS, FACTS, SKILLS, STATEMENTS, STATS } from "@/lib/data";
-import { DEV_CV, EMAIL, GITHUB, LINKEDIN, MAIL_HELLO, external } from "@/lib/links";
+import { DEV_CV, EMAIL, GITHUB, LINKEDIN, MAIL_HELLO, SHOW_CV_BUTTONS, external } from "@/lib/links";
 
 function Header() {
   return (
@@ -185,9 +185,11 @@ function Statements() {
           <h2 className="h2">Statements</h2>
           <p className="lead">Where I&apos;ve worked, newest first. Keep scrolling and they stack up.</p>
         </div>
-        <div className="rv">
-          <a className="btn btn-light" href={DEV_CV} download>Request full CV</a>
-        </div>
+        {SHOW_CV_BUTTONS && (
+          <div className="rv">
+            <a className="btn btn-light" href={DEV_CV} download>Request full CV</a>
+          </div>
+        )}
       </div>
       <ol className="stack">
         {STATEMENTS.map((s, i) => (

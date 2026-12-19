@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { WALLETS, type WalletId } from "@/lib/data";
+import { SHOW_CV_BUTTONS } from "@/lib/links";
 import { useWallet } from "./WalletProvider";
 
 const IDS: WalletId[] = ["dev", "va"];
@@ -71,9 +72,11 @@ export default function Accounts() {
                 <li key={tool}>{tool}</li>
               ))}
             </ul>
-            <a className="btn btn-accent" href={w.cv} download>
-              {w.cvLabel}
-            </a>
+            {SHOW_CV_BUTTONS && (
+              <a className="btn btn-accent" href={w.cv} download>
+                {w.cvLabel}
+              </a>
+            )}
           </div>
           <div key={`${wallet}-services`} className="wallet-services">
             <p className="wallet-note">What you get</p>

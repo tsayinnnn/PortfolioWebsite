@@ -712,7 +712,11 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 22px 0 30px;
+  margin-top: 22px;
+}
+
+.wallet-main .btn {
+  margin-top: 30px;
 }
 
 .chips li {
