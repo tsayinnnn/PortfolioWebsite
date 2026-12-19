@@ -15,7 +15,14 @@ const TAGS: Record<WalletId, string> = { dev: "Dev", va: "VA" };
 
 export default function Projects() {
   const [filter, setFilter] = useState<"all" | WalletId>("all");
+  const [picks, setPicks] = useState(0); // remounts the cards so each pick deals them in again
   const shown = PROJECTS.filter((p) => filter === "all" || p.wallets.includes(filter));
+
+  const pick = (id: "all" | WalletId) => {
+    if (id === filter) return;
+    setFilter(id);
+    setPicks((n) => n + 1);
+  };
 
   return (
     <>
@@ -26,7 +33,7 @@ export default function Projects() {
         </div>
         <div role="group" aria-label="Filter projects" className="filters">
           {FILTERS.map((f) => (
-            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => pick(f.id)}>
               {f.label}
             </button>
           ))}
@@ -36,8 +43,12 @@ export default function Projects() {
         </p>
       </div>
       <div className="projects">
-        {shown.map((p) => (
-          <div key={p.id} className="rv">
+        {shown.map((p, i) => (
+          <div
+            key={`${picks}-${p.id}`}
+            className={picks ? "deal" : "rv"}
+            style={picks ? ({ "--delay": `${i * 70}ms` } as React.CSSProperties) : undefined}
+          >
             <article className="card">
               <div className="card-media">
                 <Image src={p.image} alt={p.alt} width={960} height={600} />

@@ -1409,6 +1409,377 @@ main {
   transform: rotate(-9deg);
 }
 
+@keyframes ink {
+  from {
+    stroke-dasharray: 0 2;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    translate: 0 0.7em;
+    rotate: 7deg;
+  }
+}
+
+@keyframes deal-card {
+  from {
+    opacity: 0;
+    translate: 160px 220px;
+    rotate: 38deg;
+    scale: 0.7;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(46px) rotate(3deg) scale(0.92);
+  }
+}
+
+/* Entrances. The hero plays on load, sections play as they scroll into view,
+   the wallet panel and project cards replay whenever the visitor switches. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: rise 0.9s var(--spring) backwards;
+  }
+
+  .hero-copy > h1 {
+    animation: none;
+  }
+
+  .hero h1 span {
+    display: inline-block;
+    transform-origin: 0 100%;
+    animation: word 0.9s var(--spring) backwards;
+  }
+
+  .hero h1 span:nth-child(1) {
+    animation-delay: 0.12s;
+  }
+
+  .hero h1 span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .hero h1 span:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+
+  .hero h1 span:nth-child(4) {
+    animation-delay: 0.36s;
+  }
+
+  .hero-line {
+    animation-delay: 0.5s !important;
+  }
+
+  .hero-actions {
+    animation-delay: 0.62s !important;
+  }
+
+  .hero-links {
+    animation-delay: 0.74s !important;
+  }
+
+  .float {
+    animation:
+      deal-card 1.2s 0.25s var(--spring) backwards,
+      float 5s ease-in-out infinite alternate;
+  }
+
+  .coin span {
+    animation: pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+
+  .coin-1 span {
+    animation-delay: 0.9s;
+  }
+
+  .coin-2 span {
+    animation-delay: 1.05s;
+  }
+
+  .coin-3 span {
+    animation-delay: 1.2s;
+  }
+
+  /* Hold the hero at its first frame until the vault doors part. */
+  [data-hold] :is(.hero-copy > *, .hero h1 span, .float, .coin span, .squiggle path) {
+    animation-play-state: paused;
+  }
+
+  [data-motion] :is(.rv, .side):not([data-in]) {
+    opacity: 0;
+  }
+
+  [data-motion] .rv[data-in] {
+    animation: reveal 0.9s var(--delay, 0s) var(--spring) backwards;
+  }
+
+  [data-motion] .side[data-in] {
+    animation: slide-in 0.8s var(--delay, 0s) var(--spring) backwards;
+  }
+
+  .deal {
+    animation: deal 0.6s var(--delay, 0s) var(--spring) backwards;
+  }
+
+  .wallet-main > * {
+    animation: rise 0.6s var(--spring) backwards;
+  }
+
+  .wallet-main > :nth-child(n + 4) {
+    animation-delay: 0.08s;
+  }
+
+  .wallet-main > :nth-child(n + 6) {
+    animation-delay: 0.16s;
+  }
+
+  .wallet-balance {
+    animation: pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards !important;
+    transform-origin: 0 50%;
+  }
+
+  .wallet-services li {
+    animation: deal 0.6s var(--spring) backwards;
+  }
+
+  .wallet-services li:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+
+  .wallet-services li:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
+  .wallet-services li:nth-child(4) {
+    animation-delay: 0.21s;
+  }
+
+  .wallet-services li:nth-child(5) {
+    animation-delay: 0.28s;
+  }
+
+  .wallet-services li:nth-child(6) {
+    animation-delay: 0.35s;
+  }
+}
+
+/* ---------- Vault loading screen ---------- */
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-intro="play"] {
+    overflow: hidden;
+  }
+
+  [data-intro] .intro {
+    display: grid;
+    place-items: center;
+  }
+
+  [data-intro="done"] .intro {
+    pointer-events: none;
+    animation: intro-gone 0s 1.3s forwards;
+  }
+
+  [data-intro="done"] .intro-door {
+    animation: door-left 1s 0.22s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  }
+
+  [data-intro="done"] .intro-door-right {
+    animation-name: door-right;
+  }
+
+  [data-intro="done"] .intro-center {
+    animation: intro-center-out 0.4s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+  }
+}
+
+.intro-door {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: linear-gradient(90deg, #131c26, #223040);
+  border-right: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.intro-door-right {
+  inset: 0 0 0 50%;
+  background: linear-gradient(270deg, #131c26, #223040);
+  border-right: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.intro-center {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.vault {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(170px, 24vmin, 220px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #1b2633;
+  box-shadow: 0 0 0 10px #2b3a4b, 0 30px 70px -20px rgb(0 0 0 / 0.7), 0 0 90px -10px rgb(233 139 207 / 0.45);
+}
+
+/* Spins like a combination lock: right, left, right, click. */
+.vault-dial {
+  position: absolute;
+  inset: 6%;
+  animation: vault-turn 1.8s 0.15s ease-in-out both;
+}
+
+.vault-hub {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--iris);
+  box-shadow: 0 0 0 6px #1b2633;
+  font: 800 34px / 1 var(--display);
+}
+
+.vault-hub > * {
+  grid-area: 1 / 1;
+}
+
+.vault-hub b {
+  animation: hub-out 0.2s 1.6s forwards;
+}
+
+.vault-hub svg {
+  width: 62%;
+  color: #1b2633;
+}
+
+.vault-hub path {
+  stroke-dasharray: 1 2;
+  animation: hub-check 0.35s 1.75s ease-out backwards;
+}
+
+.intro-name {
+  margin-top: 34px;
+  font: 800 28px / 1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.intro-status {
+  display: grid;
+  justify-items: center;
+  margin-top: 6px;
+  color: #dce2e9;
+}
+
+.intro-status span {
+  grid-area: 1 / 1;
+}
+
+.intro-status span:first-child {
+  animation: hub-out 0.2s 1.6s forwards;
+}
+
+.intro-status span:last-child {
+  animation: rise 0.35s 1.72s backwards;
+}
+
+.intro-bar {
+  width: 180px;
+  height: 4px;
+  margin-top: 20px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--pink), var(--violet), var(--teal), var(--sage), var(--gold));
+  transform-origin: left;
+  animation: progress 1.65s 0.1s cubic-bezier(0.5, 0, 0.3, 1) backwards;
+}
+
+@keyframes vault-turn {
+  0% {
+    transform: rotate(0);
+  }
+  38% {
+    transform: rotate(210deg);
+  }
+  66% {
+    transform: rotate(60deg);
+  }
+  92% {
+    transform: rotate(188deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes hub-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hub-check {
+  from {
+    stroke-dasharray: 0 2;
+  }
+}
+
+@keyframes intro-center-out {
+  to {
+    opacity: 0;
+    transform: scale(1.5) rotate(20deg);
+  }
+}
+
+@keyframes door-left {
+  to {
+    transform: translateX(-101%);
+  }
+}
+
+@keyframes door-right {
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes intro-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
 /* Scroll-linked motion is an extra: without support nothing is ever hidden. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -1418,29 +1789,20 @@ main {
       animation-timeline: scroll(root);
     }
 
-    .rv {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 26%;
-    }
-
-    .side {
-      animation: slide-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
-
     .scroll-tilt {
       animation: scroll-tilt linear both;
       animation-timeline: scroll(root);
       animation-range: 0 700px;
     }
 
+    /* Drawn once on load (dash length), then finished by scrolling (dash offset). */
     .squiggle path {
-      stroke-dasharray: 1;
-      animation: draw linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 60%;
+      stroke-dasharray: 1 2;
+      animation:
+        ink 1.6s 0.35s cubic-bezier(0.5, 0, 0.2, 1) backwards,
+        draw linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, entry 10% cover 60%;
     }
 
     .coin-1,
@@ -1479,6 +1841,11 @@ main {
 @media print {
   .rv,
   .side {
-    animation: none;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .intro {
+    display: none !important;
   }
 }

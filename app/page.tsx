@@ -2,8 +2,10 @@ import Image from "next/image";
 import Accounts from "@/components/Accounts";
 import BonusWallet from "@/components/BonusWallet";
 import Greeting from "@/components/Greeting";
+import Intro from "@/components/Intro";
 import PointerEffects from "@/components/PointerEffects";
 import Projects from "@/components/Projects";
+import Reveals from "@/components/Reveals";
 import TransferForm from "@/components/TransferForm";
 import { OpenWalletLink, WalletProvider } from "@/components/WalletProvider";
 import { CheckIcon, GitHubIcon, LinkedInIcon, MailIcon, SealIcon } from "@/components/icons";
@@ -72,7 +74,9 @@ function Hero() {
             <Greeting />
           </span>
         </p>
-        <h1>Bank on a builder.</h1>
+        <h1>
+          <span>Bank</span> <span>on</span> <span>a</span> <span>builder.</span>
+        </h1>
         <p className="hero-line">
           I&apos;m Charlene, a software developer and technical virtual assistant from the Philippines. Pick the account
           that fits your work: full-stack and AI automation, or CRM, data, admin and WordPress support.
@@ -188,7 +192,7 @@ function Statements() {
       <ol className="stack">
         {STATEMENTS.map((s, i) => (
           <li key={`${s.company}-${s.period}`} style={{ "--i": i, "--color": s.color } as React.CSSProperties}>
-            <article className="statement">
+            <article className="statement rv">
               <div className="statement-company">
                 <p>{s.company}</p>
                 <p>{s.type}</p>
@@ -264,6 +268,8 @@ function Footer() {
 export default function Home() {
   return (
     <WalletProvider>
+      <Intro />
+      <Reveals />
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="progress" aria-hidden="true" />
       <PointerEffects />

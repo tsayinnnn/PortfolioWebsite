@@ -60,7 +60,7 @@ export default function Accounts() {
           style={{ "--accent": w.accent, "--glow": w.glow } as React.CSSProperties}
         >
           <div className="wallet-glow" aria-hidden="true" />
-          <div className="wallet-main">
+          <div key={`${wallet}-main`} className="wallet-main">
             <p className="wallet-note">{w.label}</p>
             <p className="wallet-balance">{w.balance}</p>
             <p className="wallet-note">{w.balanceNote}</p>
@@ -75,7 +75,7 @@ export default function Accounts() {
               {w.cvLabel}
             </a>
           </div>
-          <div className="wallet-services">
+          <div key={`${wallet}-services`} className="wallet-services">
             <p className="wallet-note">What you get</p>
             <ul>
               {w.services.map((s) => (
