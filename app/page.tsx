@@ -10,7 +10,7 @@ import TransferForm from "@/components/TransferForm";
 import { OpenWalletLink, WalletProvider } from "@/components/WalletProvider";
 import { CheckIcon, GitHubIcon, LinkedInIcon, MailIcon, SealIcon } from "@/components/icons";
 import { CREDENTIALS, FACTS, SKILLS, STATEMENTS, STATS } from "@/lib/data";
-import { DEV_CV, EMAIL, GITHUB, LINKEDIN, MAIL_HELLO, SHOW_CV_BUTTONS, external } from "@/lib/links";
+import { DEV_CV, GITHUB, LINKEDIN, SHOW_CV_BUTTONS, external } from "@/lib/links";
 
 function Header() {
   return (
@@ -26,7 +26,7 @@ function Header() {
           <a href="#statements">Experience</a>
           <a href="#verified">Credentials</a>
         </nav>
-        <a className="btn btn-dark header-cta" href={MAIL_HELLO}>
+        <a className="btn btn-dark header-cta" href="#contact">
           <MailIcon />
           Get in touch
         </a>
@@ -86,7 +86,7 @@ function Hero() {
           <OpenWalletLink id="va" className="btn btn-light">Open VA account</OpenWalletLink>
         </div>
         <div className="hero-links">
-          <a href={MAIL_HELLO}><MailIcon />Email me</a>
+          <a href="#contact"><MailIcon />Message me</a>
           <a href={LINKEDIN} {...external}><LinkedInIcon />LinkedIn</a>
           <a href={GITHUB} {...external}><GitHubIcon />GitHub</a>
         </div>
@@ -242,7 +242,6 @@ function Contact() {
           <div className="contact-copy">
             <h2>Send a transfer request</h2>
             <p>Tell me what you need and which account it&apos;s for. I reply within one business day, Philippine time.</p>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <a href={LINKEDIN} {...external}>LinkedIn profile</a>
           </div>
           <TransferForm />
@@ -258,7 +257,7 @@ function Footer() {
       <div className="wrap">
         <span>© 2026 Charlene Fernandez. Not a real bank, just a reliable one.</span>
         <span className="footer-links">
-          <a href={MAIL_HELLO}>Email</a>
+          <a href="#contact">Contact</a>
           <a href={LINKEDIN} {...external}>LinkedIn</a>
           <a href={GITHUB} {...external}>GitHub</a>
         </span>

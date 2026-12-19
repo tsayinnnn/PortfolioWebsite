@@ -1212,6 +1212,40 @@ main {
   margin-top: 4px;
 }
 
+.form .btn[aria-disabled="true"] {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.trap {
+  display: none;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.form-status-sent {
+  background: #dfeadb;
+}
+
+.form-status-failed {
+  background: #fbe0ea;
+}
+
+.form-status a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
 .footer {
   position: relative;
   z-index: 1;
