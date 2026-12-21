@@ -1,25 +1,28 @@
 1:"$Sreact.fragment"
 3:I[7121,[],""]
 4:I[4581,[],""]
-:HL["/_next/static/css/a2ba530a6d777704.css","style"]
-2:T698,(function () {
+:HL["/_next/static/css/a44fbafefa1902ed.css","style"]
+2:T6b3,(function () {
   var root = document.documentElement;
-  var dark = matchMedia("(prefers-color-scheme: dark)");
-  function applyTheme() {
-    var saved;
-    try { saved = localStorage.getItem("theme"); } catch (e) {}
-    root.setAttribute("data-theme", saved === "dark" || saved === "light" ? saved : dark.matches ? "dark" : "light");
-  }
-  applyTheme();
-  dark.addEventListener("change", applyTheme);
-  // Handled here, not in React, so the button works even if the bundle fails to load.
-  document.addEventListener("click", function (event) {
-    if (!event.target.closest(".theme-toggle")) return;
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch (e) {}
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  var frame = 0;
+  addEventListener("pointermove", function (event) {
+    if (reduced.matches || event.pointerType !== "mouse" || frame) return;
+    var x = event.clientX, y = event.clientY;
+    frame = requestAnimationFrame(function () {
+      frame = 0;
+      root.style.setProperty("--cx", x + "px");
+      root.style.setProperty("--cy", y + "px");
+      root.style.setProperty("--nx", (x / innerWidth - 0.5).toFixed(3));
+      root.style.setProperty("--ny", (y / innerHeight - 0.5).toFixed(3));
+    });
+  }, { passive: true });
+  reduced.addEventListener("change", function () {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    ["--cx", "--cy", "--nx", "--ny"].forEach(function (name) { root.style.removeProperty(name); });
   });
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (reduced.matches) return;
   root.setAttribute("data-motion", "");
   setTimeout(function () {
     if (!window.__revealsReady) root.removeAttribute("data-motion");
@@ -43,4 +46,4 @@
   }
   addEventListener("pointerdown", finish);
   addEventListener("keydown", finish);
-})();0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a2ba530a6d777704.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"__variable_057257 __variable_3f4a4b","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"prz_NZaBhH2Th9vtxwjjt"}
+})();0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a44fbafefa1902ed.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"__variable_057257 __variable_3f4a4b","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"yEV3xD7S5WSaQqfqEBVCk"}
