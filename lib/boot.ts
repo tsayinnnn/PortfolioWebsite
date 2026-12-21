@@ -18,6 +18,13 @@ export const BOOT_SCRIPT = `(function () {
   }
   applyTheme();
   dark.addEventListener("change", applyTheme);
+  // Handled here, not in React, so the button works even if the bundle fails to load.
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".theme-toggle")) return;
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   root.setAttribute("data-motion", "");
   setTimeout(function () {

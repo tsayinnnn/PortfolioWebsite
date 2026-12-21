@@ -13,7 +13,7 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 
-/** The boot script picks the first theme; this switches it and remembers the choice. */
+/** The boot script picks the theme and handles clicks; this keeps the button state and browser bar in step. */
 export default function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
 
@@ -24,18 +24,8 @@ export default function ThemeToggle() {
       .forEach((meta) => meta.setAttribute("content", dark ? COLORS.dark : COLORS.light));
   }, [dark]);
 
-  const toggle = () => {
-    const next = isDark() ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Storage is blocked: the choice lasts until the page is reloaded.
-    }
-  };
-
   return (
-    <button type="button" className="theme-toggle" aria-label="Dark mode" aria-pressed={dark} onClick={toggle}>
+    <button type="button" className="theme-toggle" aria-label="Dark mode" aria-pressed={dark}>
       <span className="moon"><MoonIcon /></span>
       <span className="sun"><SunIcon /></span>
     </button>
