@@ -1,12 +1,33 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
+  --navy: #1b2633; /* the same in both themes, for text on bright accents */
   --bg: #f3f0f7;
+  --header-bg: rgb(243 240 247 / 0.94);
+  --surface: #fff;
+  --tint: #ede8f4;
+  --tint-2: #e7e1f0;
+  --deep: var(--navy); /* always dark: wallet, badge, last design tile */
+  --footer: var(--navy);
   --ink: #1b2633;
+  --on-ink: #fff;
+  --ink-1: #2a3644;
   --ink-2: #3a4654;
   --ink-3: #4a5664;
   --line: #e2dceb;
   --link: #2c6676;
+  --focus: #6b65a6;
+  --shadow: 27 38 51;
+  --ghost: rgb(27 38 51 / 0.05);
+  --bonus: #f6eedc;
+  --bonus-line: #e4d3aa;
+  --bonus-ink: #4a3e22;
+  --contact: linear-gradient(128deg, #f7d9ee 0%, #dcd9ef 35%, #cfe4e8 65%, #f1e6cc 100%);
+  --form: rgb(255 255 255 / 0.75);
+  --field-line: #857d96;
+  --sent: #dfeadb;
+  --failed: #fbe0ea;
   --pink: #e98bcf;
   --violet: #8b86be;
   --teal: #3f8798;
@@ -17,6 +38,38 @@
   --display: var(--font-bricolage), system-ui, sans-serif;
   --body: var(--font-instrument), system-ui, sans-serif;
   --iris: conic-gradient(from 200deg, var(--pink), var(--violet), var(--teal), var(--sage), var(--gold), var(--pink));
+}
+
+/* Dark theme. The boot script sets data-theme; print always stays light. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121a24;
+    --header-bg: rgb(18 26 36 / 0.94);
+    --surface: #1d2836;
+    --tint: #2c394a;
+    --tint-2: #2c394a;
+    --deep: #223145;
+    --footer: #0c121a;
+    --ink: #f0edf5;
+    --on-ink: #1b2633;
+    --ink-1: #d5dae1;
+    --ink-2: #c3cad4;
+    --ink-3: #a9b3bf;
+    --line: #334154;
+    --link: #8fcbd8;
+    --focus: #b9b3f2;
+    --shadow: 0 0 0;
+    --ghost: rgb(255 255 255 / 0.05);
+    --bonus: #2b2619;
+    --bonus-line: #5c4c2a;
+    --bonus-ink: #dccfa9;
+    --contact: linear-gradient(128deg, #46293f 0%, #322f4d 35%, #1f3f49 65%, #433a28 100%);
+    --form: rgb(18 26 36 / 0.6);
+    --field-line: #8b93a3;
+    --sent: #2b4432;
+    --failed: #542b3c;
+  }
 }
 
 /* ---------- Base ---------- */
@@ -47,7 +100,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid #6b65a6;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -99,7 +152,7 @@ main {
   height: 100%;
   padding: 24px;
   border-radius: 22px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
 }
 
@@ -118,24 +171,24 @@ main {
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px -10px rgb(27 38 51 / 0.5);
+  box-shadow: 0 10px 20px -10px rgb(var(--shadow) / 0.5);
 }
 
 .btn-dark,
 .btn-dark:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 
 .btn-light {
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   border: 1.5px solid var(--ink);
 }
 
 .btn-accent {
   background: var(--accent);
-  color: var(--ink);
+  color: var(--navy);
 }
 
 .skip-link {
@@ -146,12 +199,12 @@ main {
   padding: 12px 18px;
   border-radius: 12px;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   transform: translateY(-200%);
 }
 
 .skip-link:focus {
-  color: #fff;
+  color: var(--on-ink);
   transform: none;
 }
 
@@ -184,7 +237,7 @@ main {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgb(243 240 247 / 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
@@ -231,8 +284,41 @@ main {
   min-height: 44px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .header-cta {
   min-height: 44px;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform 0.2s;
+}
+
+.theme-toggle:hover {
+  transform: rotate(-15deg);
+}
+
+/* Shows the theme a press switches to. Plain CSS, so it's right at first paint. */
+.theme-toggle .sun,
+[data-theme="dark"] .theme-toggle .moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .sun {
+  display: block;
 }
 
 /* ---------- Hero ---------- */
@@ -259,7 +345,7 @@ main {
   margin-bottom: 18px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   font-size: 14px;
   font-weight: 500;
@@ -470,7 +556,7 @@ main {
   display: flex;
   width: max-content;
   white-space: nowrap;
-  color: rgb(27 38 51 / 0.05);
+  color: var(--ghost);
   animation: marquee 90s linear infinite;
 }
 
@@ -537,9 +623,9 @@ main {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 32px;
-  border: 6px solid #fff;
-  background: #e7e1f0;
-  box-shadow: 0 30px 60px -30px rgb(27 38 51 / 0.5);
+  border: 6px solid var(--surface);
+  background: var(--tint-2);
+  box-shadow: 0 30px 60px -30px rgb(var(--shadow) / 0.5);
 }
 
 .holder-badge {
@@ -551,11 +637,11 @@ main {
   gap: 8px;
   padding: 10px 16px;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--deep);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 12px 24px -12px rgb(27 38 51 / 0.6);
+  box-shadow: 0 12px 24px -12px rgb(var(--shadow) / 0.6);
 }
 
 .holder-badge span {
@@ -577,7 +663,7 @@ main {
   max-width: 34em;
   font-size: clamp(17px, 1.4vw, 19px);
   line-height: 1.6;
-  color: #2a3644;
+  color: var(--ink-1);
 }
 
 .facts {
@@ -590,7 +676,7 @@ main {
 .facts div {
   padding: 16px 18px;
   border-radius: 18px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
 }
 
@@ -612,7 +698,7 @@ main {
   grid-template-columns: 1fr 1fr;
   padding: 6px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
 }
 
@@ -643,7 +729,7 @@ main {
 }
 
 .switch button[aria-selected="true"] {
-  color: #fff;
+  color: var(--on-ink);
 }
 
 .wallet {
@@ -654,7 +740,7 @@ main {
   gap: 40px;
   padding: clamp(24px, 4vw, 48px);
   border-radius: 32px;
-  background: var(--ink);
+  background: var(--deep);
   color: #fff;
 }
 
@@ -779,7 +865,7 @@ main {
 
 .filters button[aria-pressed="true"] {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 
 .projects {
@@ -794,7 +880,7 @@ main {
   height: 100%;
   padding: 10px 10px 20px;
   border-radius: 26px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   transition: transform 0.35s var(--spring), box-shadow 0.35s;
 }
@@ -803,7 +889,7 @@ main {
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border-radius: 18px;
-  background: #ede8f4;
+  background: var(--tint);
 }
 
 .card-media img {
@@ -815,7 +901,7 @@ main {
 
 .card:hover {
   transform: translateY(-8px) rotate(-0.6deg);
-  box-shadow: 0 30px 50px -30px rgb(27 38 51 / 0.45);
+  box-shadow: 0 30px 50px -30px rgb(var(--shadow) / 0.45);
 }
 
 .card:hover .card-media img {
@@ -855,7 +941,7 @@ main {
 .tag {
   padding: 6px 12px;
   border-radius: 999px;
-  background: #ede8f4;
+  background: var(--tint);
   font-size: 13px;
 }
 
@@ -879,8 +965,8 @@ main {
   margin-top: 56px;
   padding: var(--pad) 0;
   border-radius: 32px;
-  background: #f6eedc;
-  border: 2px solid #e4d3aa;
+  background: var(--bonus);
+  border: 2px solid var(--bonus-line);
   overflow: hidden;
 }
 
@@ -901,6 +987,7 @@ main {
   font-size: 13px;
   font-weight: 700;
   background: var(--gold);
+  color: var(--navy);
 }
 
 .bonus h3 {
@@ -912,7 +999,7 @@ main {
 .bonus-head p {
   margin-top: 8px;
   line-height: 1.5;
-  color: #4a3e22;
+  color: var(--bonus-ink);
 }
 
 .arrows {
@@ -927,12 +1014,12 @@ main {
   height: 48px;
   border-radius: 50%;
   border: 1.5px solid var(--ink);
-  background: #fff;
+  background: var(--surface);
 }
 
 .arrows button:last-child {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 
 .strip {
@@ -958,8 +1045,8 @@ main {
   aspect-ratio: 16 / 10;
   border-radius: 20px;
   scroll-snap-align: start;
-  background: #fff;
-  box-shadow: 0 16px 30px -20px rgb(27 38 51 / 0.5);
+  background: var(--surface);
+  box-shadow: 0 16px 30px -20px rgb(var(--shadow) / 0.5);
   transition: transform 0.35s var(--spring);
 }
 
@@ -999,7 +1086,7 @@ main {
   flex-direction: column;
   justify-content: flex-end;
   padding: 20px;
-  background: var(--ink);
+  background: var(--deep);
   color: #fff;
 }
 
@@ -1043,9 +1130,9 @@ main {
   border-radius: 28px;
   border: 1px solid var(--line);
   background:
-    linear-gradient(90deg, var(--color), color-mix(in srgb, var(--color) 33%, #fff)) top / 100% 10px no-repeat,
-    #fff;
-  box-shadow: 0 10px 20px -16px rgb(27 38 51 / 0.3); /* light, because the stacked shadows add up */
+    linear-gradient(90deg, var(--color), color-mix(in srgb, var(--color) 33%, var(--surface))) top / 100% 10px no-repeat,
+    var(--surface);
+  box-shadow: 0 10px 20px -16px rgb(var(--shadow) / 0.3); /* light, because the stacked shadows add up */
 }
 
 .statement-company {
@@ -1109,7 +1196,7 @@ main {
   gap: 14px;
   padding: 20px;
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
 }
 
@@ -1139,7 +1226,7 @@ main {
   gap: 40px;
   padding: clamp(24px, 5vw, 64px);
   border-radius: 36px;
-  background: linear-gradient(128deg, #f7d9ee 0%, #dcd9ef 35%, #cfe4e8 65%, #f1e6cc 100%);
+  background: var(--contact);
 }
 
 .contact-copy {
@@ -1160,7 +1247,7 @@ main {
   max-width: 26em;
   font-size: 18px;
   line-height: 1.55;
-  color: #2a3644;
+  color: var(--ink-1);
 }
 
 .contact-copy a {
@@ -1182,7 +1269,7 @@ main {
   min-width: 0;
   padding: clamp(18px, 4vw, 26px);
   border-radius: 24px;
-  background: rgb(255 255 255 / 0.75);
+  background: var(--form);
 }
 
 .form label {
@@ -1198,8 +1285,8 @@ main {
   min-height: 46px;
   padding: 0 14px;
   border-radius: 12px;
-  border: 1.5px solid #857d96;
-  background: #fff;
+  border: 1.5px solid var(--field-line);
+  background: var(--surface);
   font: 16px var(--body);
 }
 
@@ -1234,11 +1321,11 @@ main {
 }
 
 .form-status-sent {
-  background: #dfeadb;
+  background: var(--sent);
 }
 
 .form-status-failed {
-  background: #fbe0ea;
+  background: var(--failed);
 }
 
 .form-status a {
@@ -1250,7 +1337,7 @@ main {
   position: relative;
   z-index: 1;
   padding: 40px 0;
-  background: var(--ink);
+  background: var(--footer);
   color: #dce2e9;
   font-size: 14px;
 }
@@ -1346,6 +1433,27 @@ main {
 }
 
 @media (max-width: 480px) {
+  .header-row {
+    gap: 0 8px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-cta {
+    padding: 0 11px;
+  }
+
+  .header-cta svg {
+    display: none;
+  }
+
+  .logo {
+    gap: 8px;
+    font-size: 16px;
+  }
+
   .statement {
     gap: 12px;
   }

@@ -6,6 +6,7 @@ import Intro from "@/components/Intro";
 import PointerEffects from "@/components/PointerEffects";
 import Projects from "@/components/Projects";
 import Reveals from "@/components/Reveals";
+import ThemeToggle from "@/components/ThemeToggle";
 import TransferForm from "@/components/TransferForm";
 import { OpenWalletLink, WalletProvider } from "@/components/WalletProvider";
 import { CheckIcon, GitHubIcon, LinkedInIcon, MailIcon, SealIcon } from "@/components/icons";
@@ -26,10 +27,13 @@ function Header() {
           <a href="#statements">Experience</a>
           <a href="#verified">Credentials</a>
         </nav>
-        <a className="btn btn-dark header-cta" href="#contact">
-          <MailIcon />
-          Get in touch
-        </a>
+        <div className="header-actions">
+          <ThemeToggle />
+          <a className="btn btn-dark header-cta" href="#contact">
+            <MailIcon />
+            Get in touch
+          </a>
+        </div>
       </div>
     </header>
   );

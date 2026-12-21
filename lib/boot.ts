@@ -3,12 +3,21 @@
  * and revealed sections never flash out. It doesn't depend on the React
  * bundle: if that fails to load, the intro still ends and the page is shown.
  *
+ * <html data-theme="light|dark">  the saved choice, or else the device setting
  * <html data-intro="play|done">  the vault loading screen, once per visit
  * <html data-hold>               page entrances wait until the doors part
  * <html data-motion>             sections wait to be revealed on scroll
  */
 export const BOOT_SCRIPT = `(function () {
   var root = document.documentElement;
+  var dark = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme() {
+    var saved;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    root.setAttribute("data-theme", saved === "dark" || saved === "light" ? saved : dark.matches ? "dark" : "light");
+  }
+  applyTheme();
+  dark.addEventListener("change", applyTheme);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   root.setAttribute("data-motion", "");
   setTimeout(function () {
