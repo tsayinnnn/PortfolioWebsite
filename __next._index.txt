@@ -1,5 +1,39 @@
 1:"$Sreact.fragment"
-2:I[7121,[],""]
-3:I[4581,[],""]
-:HL["/_next/static/css/a44fbafefa1902ed.css","style"]
-0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a44fbafefa1902ed.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"__variable_057257 __variable_3f4a4b","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function () {\n  var root = document.documentElement;\n  if (matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n  root.setAttribute(\"data-motion\", \"\");\n  setTimeout(function () {\n    if (!window.__revealsReady) root.removeAttribute(\"data-motion\");\n  }, 6000);\n  try {\n    if (sessionStorage.getItem(\"vault-opened\") || location.hash) return;\n    sessionStorage.setItem(\"vault-opened\", \"1\");\n  } catch (e) { return; }\n  root.setAttribute(\"data-intro\", \"play\");\n  root.setAttribute(\"data-hold\", \"\");\n  var timer = setTimeout(finish, 2300);\n  function finish() {\n    clearTimeout(timer);\n    removeEventListener(\"pointerdown\", finish);\n    removeEventListener(\"keydown\", finish);\n    root.setAttribute(\"data-intro\", \"done\");\n    setTimeout(function () {\n      root.removeAttribute(\"data-hold\");\n      dispatchEvent(new Event(\"intro-done\"));\n    }, 600);\n  }\n  addEventListener(\"pointerdown\", finish);\n  addEventListener(\"keydown\", finish);\n})();"}}]}],["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"gkNhKJmZyjtkCcX7wDmF1"}
+3:I[7121,[],""]
+4:I[4581,[],""]
+:HL["/_next/static/css/a2ba530a6d777704.css","style"]
+2:T514,(function () {
+  var root = document.documentElement;
+  var dark = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme() {
+    var saved;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    root.setAttribute("data-theme", saved === "dark" || saved === "light" ? saved : dark.matches ? "dark" : "light");
+  }
+  applyTheme();
+  dark.addEventListener("change", applyTheme);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  root.setAttribute("data-motion", "");
+  setTimeout(function () {
+    if (!window.__revealsReady) root.removeAttribute("data-motion");
+  }, 6000);
+  try {
+    if (sessionStorage.getItem("vault-opened") || location.hash) return;
+    sessionStorage.setItem("vault-opened", "1");
+  } catch (e) { return; }
+  root.setAttribute("data-intro", "play");
+  root.setAttribute("data-hold", "");
+  var timer = setTimeout(finish, 2300);
+  function finish() {
+    clearTimeout(timer);
+    removeEventListener("pointerdown", finish);
+    removeEventListener("keydown", finish);
+    root.setAttribute("data-intro", "done");
+    setTimeout(function () {
+      root.removeAttribute("data-hold");
+      dispatchEvent(new Event("intro-done"));
+    }, 600);
+  }
+  addEventListener("pointerdown", finish);
+  addEventListener("keydown", finish);
+})();0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/a2ba530a6d777704.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"__variable_057257 __variable_3f4a4b","data-scroll-behavior":"smooth","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"k2atg3PND07AUQQskburr"}
