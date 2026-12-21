@@ -3,7 +3,6 @@ import Accounts from "@/components/Accounts";
 import BonusWallet from "@/components/BonusWallet";
 import Greeting from "@/components/Greeting";
 import Intro from "@/components/Intro";
-import PointerEffects from "@/components/PointerEffects";
 import Projects from "@/components/Projects";
 import Reveals from "@/components/Reveals";
 import TransferForm from "@/components/TransferForm";
@@ -273,7 +272,7 @@ export default function Home() {
       <Reveals />
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="progress" aria-hidden="true" />
-      <PointerEffects />
+      <div className="cursor-glow" aria-hidden="true" />
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />

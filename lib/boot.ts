@@ -6,10 +6,31 @@
  * <html data-intro="play|done">  the vault loading screen, once per visit
  * <html data-hold>               page entrances wait until the doors part
  * <html data-motion>             sections wait to be revealed on scroll
+ *
+ * It also publishes the cursor position as --cx, --cy, --nx and --ny, which
+ * the glow, the member card, the photo and the coins read. Mouse only.
  */
 export const BOOT_SCRIPT = `(function () {
   var root = document.documentElement;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  var frame = 0;
+  addEventListener("pointermove", function (event) {
+    if (reduced.matches || event.pointerType !== "mouse" || frame) return;
+    var x = event.clientX, y = event.clientY;
+    frame = requestAnimationFrame(function () {
+      frame = 0;
+      root.style.setProperty("--cx", x + "px");
+      root.style.setProperty("--cy", y + "px");
+      root.style.setProperty("--nx", (x / innerWidth - 0.5).toFixed(3));
+      root.style.setProperty("--ny", (y / innerHeight - 0.5).toFixed(3));
+    });
+  }, { passive: true });
+  reduced.addEventListener("change", function () {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    ["--cx", "--cy", "--nx", "--ny"].forEach(function (name) { root.style.removeProperty(name); });
+  });
+  if (reduced.matches) return;
   root.setAttribute("data-motion", "");
   setTimeout(function () {
     if (!window.__revealsReady) root.removeAttribute("data-motion");
