@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
     id: "cashniya",
     title: "cashNiya template site",
     text: "Next.js site with free printable savings challenges, budget and debt trackers, and 2027 planners.",
-    image: "/images/project-cashniya.webp",
+    image: "/images/project-cashniya-home.webp",
     alt: "cashNiya website homepage with printable savings and debt trackers",
     wallets: ["dev"],
     meta: "2026",
