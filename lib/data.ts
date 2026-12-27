@@ -90,6 +90,16 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "cashniya",
+    title: "cashNiya template site",
+    text: "Next.js site with free printable savings challenges, budget and debt trackers, and 2027 planners.",
+    image: "/images/project-cashniya.webp",
+    alt: "cashNiya website homepage with printable savings and debt trackers",
+    wallets: ["dev"],
+    meta: "2026",
+    link: { href: "https://cashniya.vercel.app/", label: "Visit site" },
+  },
+  {
     // Under NDA: illustration only, no link.
     id: "ndp",
     title: "New Driver Programme sites",
